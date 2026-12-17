@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGAL SHIELD TW｜AI 台灣租屋合約與勞動權益審閱官</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f172a 100%);
+    color: #f8fafc; margin: 0; padding: 24px 16px; min-height: 100vh;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .card {
+    background: rgba(30, 41, 59, 0.88); backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(251, 191, 36, 0.35); border-radius: 20px;
+    padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .title { font-size: 23px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #cbd5e1; margin-bottom: 18px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 13px; font-weight: 700; color: #fcd34d; margin-bottom: 6px; }
+  select, input[type="text"], textarea {
+    width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #475569;
+    background: #0f172a; color: #f8fafc; font-size: 14.5px; outline: none; font-family: inherit;
+  }
+  textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .s-btn {
+    background: #1e3a8a; border: 1px solid #60a5fa; color: #dbeafe;
+    padding: 5px 12px; border-radius: 18px; font-size: 12.5px; cursor: pointer; font-weight: 600;
+  }
+  .btn-run {
+    width: 100%; padding: 13px; border-radius: 12px; border: none; font-size: 16px; font-weight: 800;
+    color: #1c1917; background: linear-gradient(135deg, #fbbf24, #d97706); cursor: pointer;
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+  }
+  .out-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 10px; margin-bottom: 12px; }
+  .v-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid #fbbf24; background: rgba(251,191,36,0.15); color: #fcd34d; font-weight: 700; cursor: pointer; }
+  .output { white-space: pre-wrap; line-height: 1.85; font-size: 15px; color: #f1f5f9; }
+  footer { text-align: center; font-size: 12.5px; color: #94a3b8; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="title">⚖️ LEGAL SHIELD TW｜AI 台灣租屋合約與勞動權益審閱官</div>
+    <div class="sub">貼上合約條款（或加入官方 LINE 直接拍合約照片），15 秒抓出違法霸王條款並生成高情商談判話術！</div>
+
+    <div class="samples">
+      <span style="font-size:12.5px; color:#94a3b8; align-self:center;">一鍵帶入常見陷阱範例：</span>
+      <button class="s-btn" onclick="fillSample('rent')">🏠 惡房東禁止報稅＋沒收押金條款</button>
+      <button class="s-btn" onclick="fillSample('work')">💼 試用期不給薪＋違法離職罰款條款</button>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>📂 選擇審閱合約類型：</label>
+        <select id="contractType">
+          <option value="台灣住宅租賃契約（租屋合約）" selected>🏠 台灣住宅租賃契約（租屋合約）</option>
+          <option value="台灣勞動僱傭契約（工作/離職合約）">💼 台灣勞動僱傭契約（工作/離職合約）</option>
+          <option value="自由接案／商業外包承攬合約">🤝 自由接案／商業外包承攬合約</option>
+        </select>
+      </div>
+      <div>
+        <label>🔑 VIP 長文審閱兌換碼（600字內免費，長文測試碼：LEGAL2026VIP）：</label>
+        <input type="text" id="vipCode" placeholder="短文可留空，超過600字請輸入序號">
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label>📝 貼上欲審閱的合約條款文字：</label>
+      <textarea id="contractText">乙方（房客）承租期間不得向稅捐機關申報租賃費用支出，亦不得遷入戶籍；若因此導致甲方稅負增加，概由乙方全額賠償。另乙方若於租期屆滿前提前退租，甲方得沒收全部兩個月押金作為違約金。</textarea>
+    </div>
+
+    <button class="btn-run" onclick="runReview()">🔍 立即掃描霸王條款並生成談判話術</button>
+  </div>
+
+  <div class="card">
+    <div class="out-head">
+      <span style="font-weight:800; color:#fbbf24; font-size:17px;">🎙️ AI 條款風險審閱報告與談判建議</span>
+      <div style="display:flex; gap:8px;">
+        <button class="v-btn" onclick="speakOut()">🔊 語音朗讀</button>
+        <button class="v-btn" onclick="stopSpeak()">⏹ 停止</button>
+      </div>
+    </div>
+    <div class="output" id="reviewOutput">貼上合約條款並點擊「立即掃描霸王條款」，系統將依據台灣最新《住宅租賃定型化契約》與《勞動基準法》為您逐條把關！</div>
+  </div>
+
+  <footer>⚖️ 隱私與合規聲明：本系統採去識別化運算，不儲存您的個人身分證件或合約檔案；AI 解析僅供條款風險輔助參考，不構成正式律師法律意見。</footer>
+</div>
+
+<script>
+let currentReport = "";
+function fillSample(type) {
+  if (type === 'rent') {
+    document.getElementById('contractType').value = "台灣住宅租賃契約（租屋合約）";
+    document.getElementById('contractText').value = "乙方（房客）承租期間不得向稅捐機關申報租賃費用支出，亦不得遷入戶籍；若因此導致甲方稅負增加，概由乙方全額賠償。另乙方若於租期屆滿前提前退租，甲方得沒收全部兩個月押金作為違約金。";
+  } else {
+    document.getElementById('contractType').value = "台灣勞動僱傭契約（工作/離職合約）";
+    document.getElementById('contractText').value = "新進員工試用期三個月期間，月薪為新台幣26,000元，且試用期間加班僅能補休不得申請加班費。員工任職未滿一年離職者，須於六十日前提出書面申請，否則扣除當月全額薪資作為違約賠償。";
+  }
+}
+
+async function runReview() {
+  const contract_type = document.getElementById('contractType').value;
+  const content = document.getElementById('contractText').value.trim();
+  const vip_code = document.getElementById('vipCode').value.trim();
+  if (!content) { alert("請先貼上合約條款文字喔！"); return; }
+
+  document.getElementById('reviewOutput').innerText = "⚖️ 正在比對台灣現行《租賃定型化契約》與《勞動基準法》紅線條文，請稍候...";
+  const res = await fetch('/api/review', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({contract_type, content, vip_code})
+  });
+
+  if (!res.ok) {
+    const err = await res.json();
+    document.getElementById('reviewOutput').innerText = "❌ " + err.detail;
+    alert(err.detail); return;
+  }
+
+  const data = await res.json();
+  currentReport = data.reading;
+  document.getElementById('reviewOutput').innerText = currentReport;
+  speakOut();
+}
+
+function speakOut() {
+  if (!currentReport || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = currentReport.replace(/[#*【】🚨⚠️💬⚖️•]/g, '');
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'zh-TW'; u.rate = 0.98;
+  window.speechSynthesis.speak(u);
+}
+function stopSpeak() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+</script>
+</body>
+</html>
